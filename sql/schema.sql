@@ -1,0 +1,30 @@
+-- 个人博客简化版数据库表结构
+-- 注意：执行前请确认数据库名称及现有表结构，避免影响已有数据。
+
+CREATE TABLE IF NOT EXISTS article (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '文章ID',
+    title VARCHAR(200) NOT NULL COMMENT '文章标题',
+    summary VARCHAR(500) DEFAULT NULL COMMENT '文章摘要',
+    content LONGTEXT NOT NULL COMMENT 'Markdown 正文',
+    cover_url VARCHAR(500) DEFAULT NULL COMMENT '封面图地址',
+    status TINYINT NOT NULL DEFAULT 0 COMMENT '状态：0草稿 1发布',
+    view_count INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '浏览量',
+    published_at DATETIME DEFAULT NULL COMMENT '发布时间',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    deleted TINYINT NOT NULL DEFAULT 0 COMMENT '逻辑删除：0未删除 1已删除',
+    PRIMARY KEY (id),
+    KEY idx_article_status_deleted_published (status, deleted, published_at)
+) COMMENT='文章表';
+
+CREATE TABLE IF NOT EXISTS site_profile (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
+    nickname VARCHAR(50) NOT NULL COMMENT '博主昵称',
+    avatar_url VARCHAR(500) DEFAULT NULL COMMENT '头像地址',
+    bio VARCHAR(500) DEFAULT NULL COMMENT '个人简介',
+    email VARCHAR(100) DEFAULT NULL COMMENT '邮箱（不对外公开）',
+    github_url VARCHAR(500) DEFAULT NULL COMMENT 'GitHub地址',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    PRIMARY KEY (id)
+) COMMENT='个人主页资料表';
